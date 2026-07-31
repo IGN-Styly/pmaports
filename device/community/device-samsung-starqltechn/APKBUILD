@@ -3,7 +3,7 @@ maintainer="Dzmitry Sankouski <dsankouski@gmail.com>"
 pkgname=device-samsung-starqltechn
 pkgdesc="Samsung Galaxy S9 SM-G9600"
 pkgver=14
-pkgrel=0
+pkgrel=1
 url="https://postmarketos.org"
 license="MIT"
 arch="aarch64"
@@ -31,6 +31,7 @@ source="
 	kernel-cmdline.conf
 	modules-initfs
 	payload_mock.dts
+	starqltechn-wifi-firmware
 "
 
 build() {
@@ -49,6 +50,8 @@ package() {
 		"$pkgdir"/usr/share/u-boot/starqltechn/
 	install -D -m644 "$srcdir/"bootscript.sh \
 		"$pkgdir"/usr/share/u-boot/starqltechn/
+	install -D -m755 "$srcdir/starqltechn-wifi-firmware" \
+		"$pkgdir"/usr/sbin/starqltechn-wifi-firmware
 }
 
 
@@ -59,4 +62,5 @@ d65394db6585ac962d60885c1e2d136317247f3190385ac58f71cc139286df4e0e0e73da63ef8402
 8a5def72b0e6646d4fcbf2de449fca676fab906159b1b90bd309e2db8fb26c55356048c49ab1a9517256c46be6bd80ae5a5346d52e948ac534a596db70b01174  kernel-cmdline.conf
 daafca195c55fa4c4739cf2324ebba375ee76a2029778db8427aab9fe3f9a5c6ac4f2ec1373ccf6f1e6800bddae8fb5f113fefdcedd64799c53959f0b322de84  modules-initfs
 74a2390dc0c3a01398b473b10ff8d8bd24074ff044afb3cab110fb0061abf16254b0972d3e30f04a2512f1e58dc5f2258208eac169c11d3b98ed409ee3a0a76b  payload_mock.dts
+0e118ede5ac857afcfe27af621a1c9235e20beb9eb8ae579776b097a8abc6f5522af9b6e82b04577e0a24e6541e0c52189977101fd6255cbbfe65adb89ebebd3  starqltechn-wifi-firmware
 "

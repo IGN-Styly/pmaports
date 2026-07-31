@@ -5,7 +5,7 @@ maintainer="Casey Connolly <kcxt@postmarketos.org>"
 _flavor="postmarketos-qcom-sdm845"
 pkgname=linux-$_flavor
 pkgver=7.1_rc1
-pkgrel=4
+pkgrel=6
 pkgdesc="Mainline Kernel fork for SDM845 devices"
 arch="aarch64"
 _carch="arm64"
@@ -44,6 +44,8 @@ source="
 	config-postmarketos-qcom-sdm845.aarch64
 	libbpf-Fix-UAF-in-strset__add_str.patch
 	enable-dynamic-ftrace.patch
+	0001-arm64-dts-brcmfmac-add-starqltechn-BCM4361-WiFi.patch
+	0002-brcmfmac-select-Samsung-BCM4361-NVRAM-from-OTP.patch
 "
 builddir="$srcdir/linux-$_tag"
 
@@ -93,7 +95,9 @@ package() {
 
 sha512sums="
 94da173aaf74dd33ef8ff9015e92759481cd0da5bd8a1e52c8664fd372d48a1155655001ad2e9d26557733c71ae8bc448e4ebdf1372b8f32159907a35f0306a9  linux-sdm845-7.1-rc1-r0.tar.gz
-0da9864ae972e81db443b58e990f62bb84bcd721f073c0b947725a7d7c1e630bde1395fa9108ce8264e6b88a6c92f3f52b551b0cd373e6bde54ea56a13a48e9b  config-postmarketos-qcom-sdm845.aarch64
+f63246caabf68dd2745d5814e31f2b154dabe4156add94bc88161d3a093920de6248361b74aa67c05475d6ec3c89955e0aad70f1938a11fe67dc8b9c5672cbd7  config-postmarketos-qcom-sdm845.aarch64
 e2555390d48cbbdc32a7d3f0c27599ff88f2fe3e786d1d0086caaa5b092cc3edcb6e95e2fb07034edb3793f6dc954da0662c723202eb7e2c4956c99b50919b12  libbpf-Fix-UAF-in-strset__add_str.patch
 e8b595f3e076896dc38f249c8908d58e2e6a858eaa77fe1e680f27db0e76d3d74c0b5dfebb7a4c57d546fee0b0f6eb81a38b20dfd72f985c9d02f28d79a5eceb  enable-dynamic-ftrace.patch
+3687b7f67bca3225ebed1a7bbb181cd16275764e0bcb2530c277c0040b300050336a4dbd8211aba78204a456631ff19b3014d70a6fee799c19fb19eb0dc87c16  0001-arm64-dts-brcmfmac-add-starqltechn-BCM4361-WiFi.patch
+cc93136577dd1c807ceb4568094c21a419ce9e66a00a1b7a6ddd6c01ee35d4de4caeccf3985687603d4a38b677f2f2168cdaa2b2a3f10151c295e94629f43fae  0002-brcmfmac-select-Samsung-BCM4361-NVRAM-from-OTP.patch
 "
