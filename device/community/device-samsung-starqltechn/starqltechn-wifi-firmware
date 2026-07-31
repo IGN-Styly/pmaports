@@ -1,0 +1,57 @@
+#!/bin/sh
+
+set -eu
+
+usage() {
+	cat <<-EOF
+	Usage: starqltechn-wifi-firmware STOCK_FIRMWARE_DIRECTORY
+
+	Install the BCM4361 WiFi firmware and calibration data extracted from
+	this phone's stock Android firmware. The directory must contain:
+	  bcmdhd_sta.bin
+	  nvram_net.txt
+	It may also contain the optional regulatory database:
+	  bcmdhd_clm.blob
+	EOF
+}
+
+if [ "$#" -ne 1 ]; then
+	usage >&2
+	exit 2
+fi
+
+source_dir=$1
+if [ ! -d "$source_dir" ]; then
+	echo "error: not a directory: $source_dir" >&2
+	exit 1
+fi
+
+find_one() {
+	filename=$1
+	found=$(find "$source_dir" -type f -name "$filename" -print -quit)
+	if [ -z "$found" ]; then
+		echo "error: $filename not found under $source_dir" >&2
+		exit 1
+	fi
+	printf '%s\n' "$found"
+}
+
+firmware=$(find_one bcmdhd_sta.bin)
+nvram=$(find_one nvram_net.txt)
+clm=$(find "$source_dir" -type f -name bcmdhd_clm.blob -print -quit)
+target="${DESTDIR:-}/lib/firmware/brcm"
+
+install -d -m755 "$target"
+install -m644 "$firmware" \
+	"$target/brcmfmac4361-pcie.samsung,starqltechn.bin"
+install -m600 "$nvram" \
+	"$target/brcmfmac4361-pcie.samsung,starqltechn.txt"
+if [ -n "$clm" ]; then
+	install -m644 "$clm" \
+		"$target/brcmfmac4361-pcie.samsung,starqltechn.clm_blob"
+fi
+
+cat <<-EOF
+	Installed starqltechn BCM4361 firmware.
+	Reboot the phone, or reload brcmfmac after bringing WiFi down.
+	EOF
